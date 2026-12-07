@@ -81,7 +81,7 @@ button{font:inherit;cursor:pointer}
 .front{background:linear-gradient(160deg,var(--c1),var(--c2))}
 .front svg{width:62%}
 .back{transform:rotateY(180deg);background:#0f0d22;grid-template-rows:1fr auto;place-items:stretch}
-.ph{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#2a2550 0 12px,#252148 12px 24px);color:var(--soft);font-size:13px;text-align:center;padding:8px}
+.ph{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;background:#252148}
 .cap{padding:10px 12px;font-size:14px;line-height:1.35;text-align:left;color:var(--ink)}
 .count{margin-top:18px;color:var(--soft);font-size:15px}
 </style>
@@ -91,7 +91,7 @@ button{font:inherit;cursor:pointer}
     <p class="lede">Ábrelos uno a uno. Cada caja guarda un momento nuestro.</p>
     <div class="boxes" id="boxes"></div>
     <p class="count" id="count">0 de 6 abiertos</p>
-    <p class="note">Fotos y textos de ejemplo: aquí irán los vuestros.</p>
+    <p class="note">Textos provisionales: los cambiamos por lo que signifique cada momento.</p>
   </div>
 </section>
 
@@ -224,14 +224,14 @@ $('#heart').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.pr
 
 /* cajas */
 const gifts=[
- ['#f4a7b9','#c94f6d','Foto 1','El día que nos conocimos. Aquí irá cómo fue.'],
- ['#ffd479','#e39a3b','Foto 2','Nuestra primera escapada juntos.'],
- ['#9fb8ff','#5a6fd6','Foto 3','Atardecer en las dunas de Merzouga.'],
- ['#b7e4c7','#4f9a78','Foto 4','Ese plan improvisado que acabó siendo el mejor.'],
- ['#f4a7b9','#8a5bd1','Foto 5','Paseando por Cracovia con frío y de la mano.'],
- ['#ffd479','#c94f6d','Foto 6','Una foto tuya que me encanta, y por qué.']];
+ ['#f4a7b9','#c94f6d','foto1.jpg','Los dos de punta en blanco.'],
+ ['#ffd479','#e39a3b','foto2.jpg','Ese día de calor entre la gente.'],
+ ['#9fb8ff','#5a6fd6','foto3.jpg','En la grada, juntos.'],
+ ['#b7e4c7','#4f9a78','foto4.jpg','Una noche de las nuestras.'],
+ ['#f4a7b9','#8a5bd1','foto7.jpg','Guapísima, como siempre.'],
+ ['#ffd479','#c94f6d','foto6.jpg','Tú y tu conejito.']];
 const bow=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="0" width="12" height="100" fill="#fff" opacity=".85"/><rect x="0" y="44" width="100" height="12" fill="#fff" opacity=".85"/><path d="M50 44c-14-18-34-14-28-2 4 8 18 6 28 2zM50 44c14-18 34-14 28-2-4 8-18 6-28 2z" fill="#fff"/></svg>`;
-$('#boxes').innerHTML=gifts.map((g,i)=>`<button class="box" aria-label="Abrir recuerdo ${i+1}"><div class="in"><div class="face front" style="--c1:${g[0]};--c2:${g[1]}">${bow}</div><div class="face back"><div class="ph">${g[2]}<br>aquí va tu foto</div><div class="cap">${g[3]}</div></div></div></button>`).join('');
+$('#boxes').innerHTML=gifts.map((g,i)=>`<button class="box" aria-label="Abrir recuerdo ${i+1}"><div class="in"><div class="face front" style="--c1:${g[0]};--c2:${g[1]}">${bow}</div><div class="face back"><img class="ph" src="${g[2]}" alt="Recuerdo ${i+1}" loading="lazy"><div class="cap">${g[3]}</div></div></div></button>`).join('');
 const boxes=[...document.querySelectorAll('.box')];
 boxes.forEach(b=>b.addEventListener('click',()=>{b.classList.add('open');$('#count').textContent=`${boxes.filter(x=>x.classList.contains('open')).length} de 6 abiertos`}));
 
